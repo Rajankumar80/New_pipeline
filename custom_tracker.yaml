@@ -1,0 +1,16 @@
+# Ultralytics YOLO custom tracker configuration for improved stability
+# Optimized for person tracking with reduced ID switching
+
+tracker_type: botsort  # tracker type, ['botsort', 'bytetrack']
+track_high_thresh: 0.25 # threshold for the first association
+track_low_thresh: 0.1   # threshold for the second association
+new_track_thresh: 0.3   # threshold for init new track
+track_buffer: 120       # buffer to keep the lost track (15fps * 8s = 120 frames)
+match_thresh: 0.85      # threshold for matching tracks (higher is stricter)
+fuse_score: True        # fuse detection score with track score
+
+# BoT-SORT specific parameters
+gmc_method: sparseOptFlow # camera motion compensation (prevents jitter-induced switches)
+proximity_thresh: 0.5
+appearance_thresh: 0.25
+with_reid: True         # Use appearance embeddings for re-identification
